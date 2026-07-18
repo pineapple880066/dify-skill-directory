@@ -1,0 +1,45 @@
+name: dify-skill-directory
+
+services:
+  skill-directory:
+    build:
+      context: ./service
+    image: local/dify-skill-directory:0.1.0
+    container_name: dify-skill-directory
+    restart: unless-stopped
+    environment:
+      SKILL_DIRECTORY_API_KEY: ${SKILL_DIRECTORY_API_KEY:?Set SKILL_DIRECTORY_API_KEY in .env}
+      SKILLS_ROOT: /skills
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      MAX_PACKAGE_ENTRIES: ${MAX_PACKAGE_ENTRIES:-1000}
+      MAX_PACKAGE_UNCOMPRESSED_BYTES: ${MAX_PACKAGE_UNCOMPRESSED_BYTES:-67108864}
+      MAX_ENTRY_BYTES: ${MAX_ENTRY_BYTES:-8388608}
+      MAX_COMPRESSION_RATIO: ${MAX_COMPRESSION_RATIO:-200}
+      MAX_READ_LINES: ${MAX_READ_LINES:-400}
+      MAX_RESPONSE_CHARS: ${MAX_RESPONSE_CHARS:-60000}
+      MAX_LIST_FILES: ${MAX_LIST_FILES:-500}
+      MAX_SEARCH_RESULTS: ${MAX_SEARCH_RESULTS:-20}
+    volumes:
+      - type: bind
+        source: ${SKILLS_HOST_PATH:-./examples/skills}
+        target: /skills
+        read_only: true
+    networks:
+      dify:
+        aliases:
+          - skill-directory
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    cpus: 0.5
+    mem_limit: 512m
+
+networks:
+  dify:
+    external: true
+    name: ${DIFY_NETWORK:?Set DIFY_NETWORK in .env}

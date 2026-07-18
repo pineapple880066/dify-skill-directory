@@ -1,0 +1,14 @@
+version: 1
+skills:
+  third-party-handbook:
+    skill_type: knowledge
+    tags: [handbook, policy]
+    permission_resource: policy
+    risk_level: low
+  third-party-automation:
+    skill_type: workflow
+    tags: [automation, request]
+    required_tools: [request_create]
+    permission_resource: automation_request
+    risk_level: high
+    entrypoint: SKILL.md

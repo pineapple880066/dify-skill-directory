@@ -1,0 +1,53 @@
+identity:
+  name: list_skill_files
+  author: pineapple880066
+  label:
+    en_US: List Skill Files
+    zh_Hans: 列出 Skill 文件
+description:
+  human:
+    en_US: List safe relative paths inside one Skill package.
+    zh_Hans: 列出指定 Skill 包中的安全相对路径。
+  llm: List files after opening a Skill, especially when its instructions reference a directory.
+parameters:
+  - name: skill
+    type: string
+    required: true
+    label:
+      en_US: Skill name
+      zh_Hans: Skill 名称
+    human_description:
+      en_US: Exact Skill name returned by list_skills.
+      zh_Hans: list_skills 返回的精确 Skill 名称。
+    llm_description: Exact Skill name returned by list_skills or open_skill.
+    form: llm
+  - name: prefix
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Path prefix
+      zh_Hans: 路径前缀
+    human_description:
+      en_US: Optional relative directory, such as references. Leave blank for all files.
+      zh_Hans: 可选相对目录，例如 references；留空列出全部文件。
+    llm_description: Optional safe relative path prefix. Never use an absolute path or parent traversal.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    files_json:
+      type: string
+      description: JSON array with path, size_bytes, and readable fields
+    count:
+      type: integer
+      description: Number of returned files
+    total_matching:
+      type: integer
+      description: Total files matching the prefix
+    truncated:
+      type: boolean
+      description: Whether the result was limited
+extra:
+  python:
+    source: tools/list_files.py
