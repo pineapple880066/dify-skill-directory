@@ -3,7 +3,7 @@ name = "dify-skill-directory"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-  "dify-plugin==0.8.0",
+  "dify-plugin==0.10.2",
   "httpx==0.28.1",
 ]
 
